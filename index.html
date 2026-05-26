@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>REBORN — Interactive Production Dashboard</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&family=Space+Grotesk:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <script src="https://kit.fontawesome.com/a076d05399.js" crossorigin="anonymous"></script>
+</head>
+<body class="dark-theme">
+    <div class="glow-bg"></div>
+
+    <header>
+        <div class="logo-container">
+            <h1 class="logo-text">REBORN</h1>
+            <span class="tagline">“Survive the Agni Chakra. Rise Again.”</span>
+        </div>
+        <nav class="nav-tabs">
+            <button class="nav-tab active" data-target="tab-overview"><i class="fas fa-gamepad"></i> Overview</button>
+            <button class="nav-tab" data-target="tab-festivals"><i class="fas fa-calendar-alt"></i> Festival Evolution</button>
+            <button class="nav-tab" data-target="tab-roster"><i class="fas fa-users"></i> Hero Roster</button>
+            <button class="nav-tab" data-target="tab-combat"><i class="fas fa-crosshairs"></i> Gunplay & Recoil</button>
+            <button class="nav-tab" data-target="tab-chakra"><i class="fas fa-fire"></i> Agni Chakra</button>
+            <button class="nav-tab" data-target="tab-finance"><i class="fas fa-chart-line"></i> Financials</button>
+        </nav>
+    </header>
+
+    <main class="container">
+        
+        <!-- SECTION: OVERVIEW -->
+        <section id="tab-overview" class="tab-content active">
+            <div class="hero-showcase">
+                <div class="hero-details glass-card">
+                    <span class="badge">AAA Mobile Battle Royale</span>
+                    <h2>The Indian Cultural Tactical Shooter</h2>
+                    <p>Designed for massive scalability, low-end Android accessibility, and zero pay-to-win mechanics. Experience authentic landscapes, regional heroes, and dynamic seasonal shifts.</p>
+                    <div class="cta-buttons">
+                        <button class="btn btn-primary" onclick="switchTab('tab-festivals')">Explore Live-Service</button>
+                        <button class="btn btn-secondary" onclick="switchTab('tab-combat')">Test Recoil Engine</button>
+                    </div>
+                </div>
+                <div class="hero-image-container glass-card">
+                    <!-- Dynamic game logo image -->
+                    <img id="game-logo-img" src="assets/reborn_game_logo.png" alt="REBORN Key Art" onerror="this.src='https://images.unsplash.com/photo-1612287230202-1bf1d85d1bdf?w=600&auto=format&fit=crop';">
+                </div>
+            </div>
+
+            <div class="grid-3">
+                <div class="info-card glass-card">
+                    <div class="card-icon"><i class="fas fa-bolt"></i></div>
+                    <h3>Fast-Paced Action</h3>
+                    <p>8-15 minute matches with 40-60 players. Designed to fit the short-session playstyle of modern mobile gamers.</p>
+                </div>
+                <div class="info-card glass-card">
+                    <div class="card-icon"><i class="fas fa-shield-alt"></i></div>
+                    <h3>Fair Competition</h3>
+                    <p>Strictly cosmetic-only monetization. No stats buffs or pay-to-win items. Skill alone decides who survives.</p>
+                </div>
+                <div class="info-card glass-card">
+                    <div class="card-icon"><i class="fas fa-mobile-alt"></i></div>
+                    <h3>Optimized Engine</h3>
+                    <p>Runs smoothly at 45-60 FPS on low-end Android devices with 2GB RAM using dynamic resolution scaling.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION: FESTIVAL EVOLUTION -->
+        <section id="tab-festivals" class="tab-content">
+            <div class="section-header">
+                <h2>12-Month Festival Calendar</h2>
+                <p>Select a month to simulate the live-service updates, changing the game environment, music, rewards, and pricing loops.</p>
+            </div>
+            
+            <div class="festival-layout">
+                <div class="month-selector glass-card">
+                    <div class="month-grid">
+                        <button class="month-btn active" data-month="0"><span>Jan</span> Sankranti</button>
+                        <button class="month-btn" data-month="1"><span>Feb</span> Shivratri</button>
+                        <button class="month-btn" data-month="2"><span>Mar</span> Holi</button>
+                        <button class="month-btn" data-month="3"><span>Apr</span> Ugadi</button>
+                        <button class="month-btn" data-month="4"><span>May</span> Ganga</button>
+                        <button class="month-btn" data-month="5"><span>Jun</span> Monsoon</button>
+                        <button class="month-btn" data-month="6"><span>Jul</span> Temple</button>
+                        <button class="month-btn" data-month="7"><span>Aug</span> Freedom</button>
+                        <button class="month-btn" data-month="8"><span>Sep</span> Dussehra</button>
+                        <button class="month-btn" data-month="9"><span>Oct</span> Navratri</button>
+                        <button class="month-btn" data-month="10"><span>Nov</span> Diwali</button>
+                        <button class="month-btn" data-month="11"><span>Dec</span> Winter</button>
+                    </div>
+                </div>
+
+                <div class="festival-details glass-card" id="festival-display-card">
+                    <div class="display-header">
+                        <span class="festival-badge" id="fest-month-name">January Update</span>
+                        <h3 id="fest-title">Sankranti Windriders</h3>
+                    </div>
+                    <div class="display-grid">
+                        <div class="display-info">
+                            <h4><i class="fas fa-eye"></i> Visual Atmosphere</h4>
+                            <p id="fest-visuals">Golden harvest fields under clear blue skies filled with thousands of colorful drifting kites.</p>
+                            
+                            <h4><i class="fas fa-map-marked-alt"></i> Map Modifications</h4>
+                            <p id="fest-map">Crop fields turn gold. Launch pads are replaced with giant wind-up fans that launch players into glide mode.</p>
+                            
+                            <h4><i class="fas fa-music"></i> Music Style</h4>
+                            <p id="fest-music">Upbeat acoustic instruments, local flutes, and dhadd rhythms.</p>
+                        </div>
+                        <div class="display-rewards">
+                            <div class="pass-box">
+                                <h4><i class="fas fa-ticket-alt"></i> Battle Pass</h4>
+                                <p class="pass-title" id="fest-bp-name">Uttarayana Rise</p>
+                                <span class="rewards-label">Tier 100 Reward:</span>
+                                <p id="fest-bp-reward">Wind-infused flying warrior suit</p>
+                            </div>
+                            <div class="store-box">
+                                <h4><i class="fas fa-shopping-bag"></i> Festive Bundles</h4>
+                                <p id="fest-monetization">Golden Harvest Weapon Wraps + Festive Sikka Pack</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION: HERO ROSTER -->
+        <section id="tab-roster" class="tab-content">
+            <div class="section-header">
+                <h2>Warrior Heroes of India</h2>
+                <p>Click a hero to inspect their background, abilities, and tactical gameplay synergies.</p>
+            </div>
+
+            <div class="roster-layout">
+                <div class="roster-grid">
+                    <div class="hero-thumbnail active" data-hero="rudra">
+                        <div class="hero-thumb-avatar rudra-bg"></div>
+                        <div class="hero-thumb-info">
+                            <h4>Rudra</h4>
+                            <span>Palace Guard</span>
+                        </div>
+                    </div>
+                    <div class="hero-thumbnail" data-hero="ananya">
+                        <div class="hero-thumb-avatar ananya-bg"></div>
+                        <div class="hero-thumb-info">
+                            <h4>Ananya</h4>
+                            <span>Jungle Huntress</span>
+                        </div>
+                    </div>
+                    <div class="hero-thumbnail" data-hero="kabir">
+                        <div class="hero-thumb-avatar kabir-bg"></div>
+                        <div class="hero-thumb-info">
+                            <h4>Kabir</h4>
+                            <span>Street Commando</span>
+                        </div>
+                    </div>
+                    <div class="hero-thumbnail" data-hero="meera">
+                        <div class="hero-thumb-avatar meera-bg"></div>
+                        <div class="hero-thumb-info">
+                            <h4>Meera</h4>
+                            <span>Martial Artist</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="hero-profile-view glass-card" id="hero-display-card">
+                    <div class="hero-profile-header">
+                        <div class="hero-profile-avatar" id="hero-avatar-large"></div>
+                        <div class="hero-profile-title">
+                            <h3 id="hero-name">Rudra</h3>
+                            <span class="hero-origin" id="hero-region">Telugu / Tamil Guard</span>
+                            <blockquote id="hero-quote">"The wall stands because I stand."</blockquote>
+                        </div>
+                    </div>
+                    
+                    <div class="ability-grid">
+                        <div class="ability-card">
+                            <span class="ability-type">Active Ability</span>
+                            <h4 id="hero-active-name">Vajra Shield</h4>
+                            <p id="hero-active-desc">Deploys a stationary energy barrier (2.5m wide, 200 HP) that blocks bullets for 6 seconds. Teammates can shoot through it from behind.</p>
+                        </div>
+                        <div class="ability-card">
+                            <span class="ability-type">Passive Ability</span>
+                            <h4 id="hero-passive-name">Fortitude</h4>
+                            <p id="hero-passive-desc">Revives fallen teammates 20% faster.</p>
+                        </div>
+                    </div>
+
+                    <div class="ability-demo-panel">
+                        <h4>Ability Activation Simulator</h4>
+                        <button class="btn btn-primary" id="btn-trigger-ability">Activate Skill</button>
+                        <div class="visualizer-box">
+                            <canvas id="ability-canvas"></canvas>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION: GUNPLAY & RECOIL -->
+        <section id="tab-combat" class="tab-content">
+            <div class="section-header">
+                <h2>Weapon Tuning & Recoil Simulator</h2>
+                <p>Select a firearm, install tactical attachments, and simulate the shooting pattern to analyze bullet grouping.</p>
+            </div>
+
+            <div class="combat-grid">
+                <div class="weapon-controls glass-card">
+                    <h3>Weapons Locker</h3>
+                    <div class="weapon-selector-buttons">
+                        <button class="wpn-btn active" data-wpn="vajra">Vajra-56 (AR)</button>
+                        <button class="wpn-btn" data-wpn="chetak">Chetak-9 (SMG)</button>
+                        <button class="wpn-btn" data-wpn="pinaka">Pinaka-SR (Sniper)</button>
+                    </div>
+
+                    <div class="weapon-specs">
+                        <div class="spec-row">
+                            <span>Base Damage:</span>
+                            <span id="wpn-val-damage" class="spec-value">33</span>
+                        </div>
+                        <div class="spec-row">
+                            <span>Fire Rate:</span>
+                            <span id="wpn-val-firerate" class="spec-value">720 RPM</span>
+                        </div>
+                        <div class="spec-row">
+                            <span>Effective Range:</span>
+                            <span id="wpn-val-range" class="spec-value">60m</span>
+                        </div>
+                    </div>
+
+                    <h3>Attachments</h3>
+                    <div class="attachment-selectors">
+                        <div class="attach-group">
+                            <label>Muzzle</label>
+                            <select id="select-muzzle">
+                                <option value="none">Standard Muzzle</option>
+                                <option value="compensator">Compensator (-25% Recoil)</option>
+                                <option value="silencer">Suppressor (Silent Fire)</option>
+                            </select>
+                        </div>
+                        <div class="attach-group">
+                            <label>Underbarrel Grip</label>
+                            <select id="select-grip">
+                                <option value="none">Standard Handguard</option>
+                                <option value="vertical">Vertical Grip (-20% Vertical)</option>
+                                <option value="angled">Angled Grip (-15% Horizontal)</option>
+                            </select>
+                        </div>
+                        <div class="attach-group">
+                            <label>Stock</label>
+                            <select id="select-stock">
+                                <option value="none">Standard Stock</option>
+                                <option value="tactical">Tactical Stock (-10% ADS Recoil)</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="firing-controls">
+                        <button class="btn btn-primary btn-block" id="btn-fire-trigger">HOLD TRIGGER TO FIRE</button>
+                        <button class="btn btn-secondary btn-block" id="btn-clear-target">Reset Target</button>
+                    </div>
+                </div>
+
+                <div class="target-range glass-card">
+                    <div class="target-container">
+                        <canvas id="target-canvas" width="400" height="400"></canvas>
+                        <div class="target-overlay">
+                            <span>Bullet Spread Grouping</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION: AGNI CHAKRA -->
+        <section id="tab-chakra" class="tab-content">
+            <div class="section-header">
+                <h2>Agni Chakra Simulator</h2>
+                <p>Interact with the slider to preview the 6 shrinking phases of the divine fire circle.</p>
+            </div>
+
+            <div class="chakra-grid">
+                <div class="chakra-visualizer-card glass-card">
+                    <div class="map-simulation-container">
+                        <canvas id="chakra-map-canvas" width="400" height="400"></canvas>
+                        <div class="heat-ripple" id="heat-ripple-overlay"></div>
+                    </div>
+                    <div class="scrubber-control">
+                        <label for="chakra-phase-slider">Match Progression Phase: <span id="lbl-current-phase">1</span></label>
+                        <input type="range" id="chakra-phase-slider" min="1" max="6" value="1" step="1">
+                    </div>
+                </div>
+
+                <div class="chakra-metrics-card glass-card">
+                    <h3>Phase Details & Parameters</h3>
+                    <div class="metrics-list">
+                        <div class="metric-row">
+                            <div class="metric-label"><i class="fas fa-compress-arrows-alt"></i> Safe Diameter</div>
+                            <div class="metric-val" id="chakra-val-diameter">1200 meters</div>
+                        </div>
+                        <div class="metric-row">
+                            <div class="metric-label"><i class="fas fa-hourglass-half"></i> Wait Duration</div>
+                            <div class="metric-val" id="chakra-val-wait">90 seconds</div>
+                        </div>
+                        <div class="metric-row">
+                            <div class="metric-label"><i class="fas fa-running"></i> Shrink Time</div>
+                            <div class="metric-val" id="chakra-val-shrink">60 seconds</div>
+                        </div>
+                        <div class="metric-row">
+                            <div class="metric-label"><i class="fas fa-skull"></i> HP Damage</div>
+                            <div class="metric-val text-red" id="chakra-val-damage">1% HP / sec</div>
+                        </div>
+                        <div class="metric-row">
+                            <div class="metric-label"><i class="fas fa-shield-alt"></i> Armor Decay</div>
+                            <div class="metric-val" id="chakra-val-armor">0% Decay / sec</div>
+                        </div>
+                    </div>
+
+                    <div class="chakra-lore-box">
+                        <h4>Chakra Warning System</h4>
+                        <p id="chakra-desc">Vedic chanting fades into the soundscape. Drumbeats accelerate matching the heart rate as the wall approaches.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION: FINANCIAL PROJECTIONS -->
+        <section id="tab-finance" class="tab-content">
+            <div class="section-header">
+                <h2>Revenue & Net Profit Calculator</h2>
+                <p>Adjust user numbers, payment rates, and average transaction values to see projected revenues and net earnings.</p>
+            </div>
+
+            <div class="finance-grid">
+                <div class="finance-inputs glass-card">
+                    <h3>Simulation Inputs</h3>
+                    
+                    <div class="slider-group">
+                        <div class="slider-label">
+                            <span>Monthly Active Users (MAU)</span>
+                            <span id="lbl-mau-val" class="slider-value">5,000,000</span>
+                        </div>
+                        <input type="range" id="input-mau" min="1000000" max="30000000" step="500000" value="5000000">
+                    </div>
+
+                    <div class="slider-group">
+                        <div class="slider-label">
+                            <span>Paying Conversion Rate (%)</span>
+                            <span id="lbl-conversion-val" class="slider-value">2.2%</span>
+                        </div>
+                        <input type="range" id="input-conversion" min="0.5" max="8.0" step="0.1" value="2.2">
+                    </div>
+
+                    <div class="slider-group">
+                        <div class="slider-label">
+                            <span>ARPU (Annual Average Spend / User)</span>
+                            <span id="lbl-arpu-val" class="slider-value">₹18</span>
+                        </div>
+                        <input type="range" id="input-arpu" min="10" max="100" step="1" value="18">
+                    </div>
+
+                    <div class="spending-breakdown">
+                        <h4>Pricing Distribution Matrix</h4>
+                        <ul>
+                            <li>₹49–₹99 (Starter pass buyers): <strong>65%</strong></li>
+                            <li>₹149–₹499 (Core cosmetic buyers): <strong>30%</strong></li>
+                            <li>₹999+ (Divine collector tiers): <strong>5%</strong></li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="finance-outputs glass-card">
+                    <h3>Projected Financial Performance</h3>
+                    
+                    <div class="earnings-summary">
+                        <div class="summary-box">
+                            <span class="box-label">Annual Gross Revenue</span>
+                            <span class="box-val text-green" id="calc-gross-revenue">₹1,080,000,000</span>
+                        </div>
+                        <div class="summary-box">
+                            <span class="box-label">Operating & Server Costs (30%)</span>
+                            <span class="box-val text-red" id="calc-op-costs">₹324,000,000</span>
+                        </div>
+                        <div class="summary-box">
+                            <span class="box-label">Projected Net Profit</span>
+                            <span class="box-val text-blue" id="calc-net-profit">₹326,000,000</span>
+                        </div>
+                    </div>
+
+                    <div class="chart-container">
+                        <h4>3-Year Growth Progression</h4>
+                        <div class="bar-chart">
+                            <div class="chart-bar-group">
+                                <div class="bar bar-revenue" id="bar-y1-rev" style="height: 30%"><span>Y1</span></div>
+                                <div class="bar bar-profit" id="bar-y1-prof" style="height: 10%"></div>
+                            </div>
+                            <div class="chart-bar-group">
+                                <div class="bar bar-revenue" id="bar-y2-rev" style="height: 60%"><span>Y2</span></div>
+                                <div class="bar bar-profit" id="bar-y2-prof" style="height: 25%"></div>
+                            </div>
+                            <div class="chart-bar-group">
+                                <div class="bar bar-revenue" id="bar-y3-rev" style="height: 95%"><span>Y3</span></div>
+                                <div class="bar bar-profit" id="bar-y3-prof" style="height: 50%"></div>
+                            </div>
+                        </div>
+                        <div class="chart-legend">
+                            <span class="legend-item"><span class="legend-dot bg-green"></span> Gross Revenue</span>
+                            <span class="legend-item"><span class="legend-dot bg-blue"></span> Net Profit</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer>
+        <p>&copy; 2026 REBORN Game Studios. For Internal Strategy Reviews Only.</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
